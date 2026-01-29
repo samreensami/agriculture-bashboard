@@ -1,0 +1,285 @@
+/* Agriculture Management Dashboard - CSS Styles */
+:root {
+  --forest-green: #2E7D32;
+  --light-forest-green: #4CAF50;
+  --dark-forest-green: #1B5E20;
+  --white: #FFFFFF;
+  --light-grey: #F5F5F5;
+  --medium-grey: #E0E0E0;
+  --dark-grey: #757575;
+  --text-dark: #212121;
+  --success-color: #4CAF50;
+  --warning-color: #FFC107;
+  --danger-color: #F44336;
+  --info-color: #2196F3;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--light-grey);
+  overflow-x: hidden;
+}
+
+/* Sidebar Styles */
+.wrapper {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+}
+
+#sidebar {
+  min-width: 250px;
+  max-width: 250px;
+  min-height: 100vh;
+  transition: all 0.3s;
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.sidebar-header {
+  background: var(--dark-forest-green);
+  padding: 20px;
+  margin-bottom: 0;
+}
+
+.sidebar-header h3 {
+  color: var(--white);
+  margin: 0;
+}
+
+.components ul {
+  padding: 0;
+  margin: 0;
+}
+
+.components li {
+  list-style: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.components a {
+  padding: 15px;
+  font-size: 1.1em;
+  display: block;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s;
+}
+
+.components a:hover, 
+.components a.active {
+  color: var(--white);
+  background: var(--forest-green);
+}
+
+.components i {
+  margin-right: 10px;
+}
+
+/* Main Content */
+#content {
+  width: 100%;
+  min-height: 100vh;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.navbar {
+  padding: 15px 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#sidebarCollapse {
+  background: var(--light-forest-green);
+  border: none;
+  color: var(--white);
+  border-radius: 5px;
+  padding: 8px 12px;
+  transition: all 0.3s;
+}
+
+#sidebarCollapse:hover {
+  background: var(--forest-green);
+}
+
+/* Card Styles */
+.card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header {
+  border-radius: 10px 10px 0 0 !important;
+  font-weight: bold;
+}
+
+.bg-success {
+  background-color: var(--light-forest-green) !important;
+}
+
+.text-success {
+  color: var(--light-forest-green) !important;
+}
+
+.btn-success {
+  background-color: var(--light-forest-green);
+  border-color: var(--light-forest-green);
+}
+
+.btn-success:hover {
+  background-color: var(--forest-green);
+  border-color: var(--forest-green);
+}
+
+/* Stats Cards */
+.card.text-white.bg-success {
+  background: linear-gradient(135deg, var(--light-forest-green), var(--dark-forest-green)) !important;
+}
+
+.card.text-white.bg-success:hover {
+  background: linear-gradient(135deg, var(--forest-green), var(--dark-forest-green)) !important;
+}
+
+/* Table Styles */
+.table th {
+  background-color: var(--light-forest-green);
+  color: white;
+  border: none;
+}
+
+.table td {
+  vertical-align: middle;
+  border-top: 1px solid var(--medium-grey);
+}
+
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.status-planned {
+  background-color: #E3F2FD;
+  color: var(--info-color);
+}
+
+.status-seeded {
+  background-color: #E8F5E9;
+  color: var(--success-color);
+}
+
+.status-growing {
+  background-color: #FFF8E1;
+  color: var(--warning-color);
+}
+
+.status-ready {
+  background-color: #FFF3E0;
+  color: #FF9800;
+}
+
+.status-harvested {
+  background-color: #FCE4EC;
+  color: var(--danger-color);
+}
+
+/* Modal Styles */
+.modal-content {
+  border-radius: 10px;
+  border: none;
+}
+
+.modal-header {
+  border-radius: 10px 10px 0 0 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #sidebar {
+    margin-left: -250px;
+  }
+
+  #sidebar.active {
+    margin-left: 0;
+  }
+
+  #content {
+    width: 100%;
+  }
+
+  #content.active {
+    width: calc(100% - 250px);
+  }
+
+  #sidebarCollapse span {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  #sidebar {
+    min-width: 200px;
+    max-width: 200px;
+  }
+
+  #content.active {
+    width: calc(100% - 200px);
+  }
+}
+
+/* Animation for sidebar */
+.wrapper .sidebar-active {
+  margin-left: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light-grey);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dark-grey);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forest-green);
+}
+
+/* Form styling */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--light-forest-green);
+  box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.25);
+}
+
+/* Button styling */
+.btn-light {
+  background-color: var(--white);
+  border-color: var(--medium-grey);
+  color: var(--text-dark);
+}
+
+.btn-light:hover {
+  background-color: var(--light-grey);
+  border-color: var(--dark-grey);
+}
+
+/* Chart containers */
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
